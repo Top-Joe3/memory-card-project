@@ -1,0 +1,176 @@
+header {
+  height: 10vh;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: aquamarine;
+}
+.heroName {
+  font-size: 2rem;
+  font-weight: 900;
+}
+header > * {
+  font-size: large;
+  font-weight: 700;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.5rem;
+  width: 90vw;
+  max-width: 1000px;
+  margin: 0 auto;
+  height: calc(100vh - 260px);
+  padding: 0.5rem;
+  box-sizing: border-box;
+  border: 5px solid black;
+}
+.instruction {
+  padding-left: 1rem;
+  font-size: larger;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.card span {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #eee;
+  text-align: center;
+}
+footer {
+  margin: 0 auto;
+  font-weight: 700;
+}
+.success,
+.gameover {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.levelUp {
+  font-size: 3rem;
+  color: #00ff88;
+  animation: pop 1.5s ease forwards;
+}
+
+.gameover h1 {
+  font-size: 2.5rem;
+  color: red;
+}
+
+.gameover span {
+  color: white;
+  margin: 0.3rem 0;
+}
+
+.gameover button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.end {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  text-align: center;
+  padding: 1rem;
+}
+
+.endHeading {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffd700;
+  margin-bottom: 1.5rem;
+  animation: fadeInScale 0.8s ease forwards;
+}
+
+.endButton {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #00ff88;
+  color: #111;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.endButton:hover {
+  background: #00cc6f;
+  transform: scale(1.05);
+}
+
+.endButton:active {
+  transform: scale(0.98);
+}
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.loading {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.error {
+  color: red;
+  text-align: center;
+  font-size: 1.5rem;
+}
